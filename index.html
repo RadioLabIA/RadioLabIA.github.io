@@ -3,10 +3,200 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RadioLabIA</title>
+  <title>Una lágrima dentro de un diamante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #e8edf0;
+      --tinta: #1c2a36;
+      --tenue: #6c7c88;
+      --lagrima: #4f9cc4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--fondo);
+      color: var(--tinta);
+      font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    }
+
+    /* Portada */
+    .portada {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2.5rem 1.5rem 5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .portada main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.75rem;
+      max-width: 36rem;
+    }
+
+    .portada::after {
+      content: "";
+      position: absolute;
+      bottom: 1.75rem;
+      left: 50%;
+      width: 1px;
+      height: 2.25rem;
+      background: var(--tinta);
+      opacity: 0.3;
+    }
+
+    .diamante {
+      width: min(58vw, 15rem);
+      height: auto;
+      overflow: visible;
+    }
+
+    .contorno {
+      fill: none;
+      stroke: var(--tinta);
+      stroke-width: 1;
+      stroke-linejoin: round;
+    }
+
+    .faceta {
+      fill: none;
+      stroke: var(--tinta);
+      stroke-width: 0.6;
+      opacity: 0.35;
+    }
+
+    .lagrima {
+      fill: url(#agua);
+      transform-origin: 100px 130px;
+      animation: caer 2.4s cubic-bezier(.3, .6, .2, 1) 0.4s both;
+    }
+
+    .brillo { fill: #fff; opacity: 0.7; }
+
+    .onda {
+      fill: none;
+      stroke: var(--lagrima);
+      stroke-width: 0.8;
+      opacity: 0;
+      transform-origin: 100px 152px;
+      animation: onda 2.2s ease-out 2.2s both;
+    }
+
+    @keyframes caer {
+      0%   { transform: translateY(-46px); opacity: 0; }
+      35%  { opacity: 1; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes onda {
+      0%   { transform: scale(0.4, 0.15); opacity: 0.7; }
+      100% { transform: scale(2.2, 0.55); opacity: 0; }
+    }
+
+    h1 {
+      font-weight: 400;
+      font-size: clamp(2.3rem, 9vw, 4.2rem);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .lema {
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--tenue);
+      max-width: 22rem;
+      text-wrap: balance;
+    }
+
+    /* Texto del libro */
+    .capitulo {
+      max-width: 34rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 7rem;
+    }
+
+    .capitulo h2 {
+      font-weight: 400;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--tenue);
+      margin-bottom: 2.5rem;
+    }
+
+    .capitulo p {
+      font-size: 1.3rem;
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+      hyphens: auto;
+    }
+
+    .capitulo p.apertura {
+      font-size: 1.65rem;
+      line-height: 1.45;
+      margin-bottom: 2rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lagrima, .onda { animation: none; }
+      .onda { opacity: 0; }
+    }
+  </style>
 </head>
 <body>
-  <h1>RadioLabIA</h1>
-  <p>Mi primera página.</p>
+  <header class="portada">
+    <main>
+      <svg class="diamante" viewBox="0 0 200 240" role="img" aria-label="Una lágrima dentro de un diamante">
+        <defs>
+          <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#bfe3f2"/>
+            <stop offset="1" stop-color="#4f9cc4"/>
+          </linearGradient>
+        </defs>
+
+        <polygon class="contorno" points="100,8 192,120 100,232 8,120"/>
+        <line class="faceta" x1="8" y1="120" x2="192" y2="120"/>
+        <polyline class="faceta" points="54,64 100,120 146,64"/>
+
+        <path class="lagrima" d="M100 86 C100 86 78 114 78 132 a22 22 0 0 0 44 0 C122 114 100 86 100 86 Z"/>
+        <ellipse class="brillo" cx="91" cy="130" rx="3" ry="7" transform="rotate(14 91 130)"/>
+        <ellipse class="onda" cx="100" cy="152" rx="26" ry="6"/>
+      </svg>
+
+      <h1>Una lágrima dentro de un diamante</h1>
+      <p class="lema">Lo más frágil, guardado dentro de lo más duro.</p>
+    </main>
+  </header>
+
+  <article class="capitulo">
+    <h2>Capítulo 1</h2>
+
+    <p class="apertura">Hace 23 años, 9 meses y 19 días que permití que rompiera mi mente.</p>
+
+    <p>Para ti solo fue salida.</p>
+
+    <p>Esperé una respuesta… cualquier cosa. Una palabra, tal vez, una explicación, un adiós, incluso una mentira. Pero no hubo palabras.</p>
+
+    <p>El silencio fue más doloroso que una respuesta cruel, porque ni siquiera tuve esa oportunidad de sentarme, me sentenciaron sin decirme mi delito, mi error.</p>
+
+    <p>Durante mucho tiempo pensé que el silencio escondía algo profundo. Pero con los años comprendí que muchas veces el silencio no es un misterio, ni profundidad; a veces solo es indiferencia.</p>
+
+    <p>Y la indiferencia es más fría que el odio, el odio al menos reconoce tu existencia. La indiferencia te borra.</p>
+
+    <p>Durante años te esperé sabiendo que era ingenuo y hasta ridículo me producía mi esperanza; soñaba cosas bellas que luego se volvían pesadillas y me despertaba…</p>
+
+    <p>Hacer llorar a quien te amó no es solo causar dolor en un instante, es alterar para siempre el paisaje interior de un paisaje.</p>
+
+    <p>Mi madre decía que había cambiado, que me volví más grosero, más hostil, que escuchaba como un anciano arrugado contra la vida.</p>
+  </article>
 </body>
 </html>
